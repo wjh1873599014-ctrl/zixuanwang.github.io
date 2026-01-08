@@ -1,0 +1,2038 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王子轩 - 嵌入式开发工程师博客</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#e6f1fe',
+                            100: '#cce3fd',
+                            200: '#99c7fb',
+                            300: '#66aaf9',
+                            400: '#338ef7',
+                            500: '#0072f5',
+                            600: '#005bc4',
+                            700: '#004493',
+                            800: '#002e62',
+                            900: '#001731',
+                        },
+                        secondary: {
+                            50: '#e6f9ff',
+                            100: '#ccf3ff',
+                            200: '#99e7ff',
+                            300: '#66dbff',
+                            400: '#33cfff',
+                            500: '#00c3ff',
+                            600: '#009ccc',
+                            700: '#007599',
+                            800: '#004e66',
+                            900: '#002733',
+                        },
+                        dark: {
+                            100: '#d5d5d5',
+                            200: '#ababab',
+                            300: '#808080',
+                            400: '#565656',
+                            500: '#2b2b2b',
+                            600: '#222222',
+                            700: '#1a1a1a',
+                            800: '#111111',
+                            900: '#080808',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    boxShadow: {
+                        'glow': '0 0 15px rgba(0, 114, 245, 0.5)',
+                        'glow-dark': '0 0 15px rgba(0, 195, 255, 0.5)',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .text-shadow-glow {
+                text-shadow: 0 0 10px rgba(0, 114, 245, 0.5);
+            }
+            .text-shadow-glow-dark {
+                text-shadow: 0 0 10px rgba(0, 195, 255, 0.5);
+            }
+            .bg-glass {
+                backdrop-filter: blur(10px);
+                background-color: rgba(255, 255, 255, 0.7);
+            }
+            .bg-glass-dark {
+                backdrop-filter: blur(10px);
+                background-color: rgba(17, 17, 17, 0.7);
+            }
+            .transition-all-300 {
+                transition: all 300ms ease-in-out;
+            }
+            .skill-bar {
+                @apply h-2 rounded-full bg-gray-200 dark:bg-dark-400 overflow-hidden;
+            }
+            .skill-progress {
+                @apply h-full rounded-full bg-primary-500 dark:bg-secondary-500 transition-all duration-1000 ease-out;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .card-hover-dark {
+                @apply transition-all duration-300 hover:shadow-glow-dark hover:-translate-y-1;
+            }
+            .nav-link {
+                @apply relative px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-primary-500 dark:hover:text-secondary-500 transition-colors duration-300;
+            }
+            .nav-link::after {
+                content: '';
+                @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary-500 dark:bg-secondary-500 transition-all duration-300;
+            }
+            .nav-link:hover::after {
+                @apply w-full;
+            }
+            .nav-link.active {
+                @apply text-primary-500 dark:text-secondary-500;
+            }
+            .nav-link.active::after {
+                @apply w-full;
+            }
+            .code-block {
+                @apply relative rounded-lg bg-gray-900 text-gray-100 p-4 overflow-x-auto font-mono text-sm my-4;
+            }
+            .code-block-header {
+                @apply flex justify-between items-center px-4 py-2 bg-gray-800 rounded-t-lg;
+            }
+            .code-block-language {
+                @apply text-xs text-gray-400 uppercase;
+            }
+            .code-copy-btn {
+                @apply text-xs text-gray-400 hover:text-white transition-colors;
+            }
+            .tag {
+                @apply inline-block px-2 py-1 text-xs rounded-full text-primary-700 bg-primary-100 dark:text-primary-300 dark:bg-primary-900 mr-2 mb-2;
+            }
+        }
+    </style>
+    <!-- 引入 Fira Code 字体 -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;display=swap">
+    <!-- 引入 Inter 字体 -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap">
+</head>
+<body class="bg-gray-50 dark:bg-dark-700 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- 背景图案 -->
+    <div class="fixed inset-0 z-0 opacity-5 dark:opacity-10 pointer-events-none">
+        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/918bb250488f43b9a633619e1e41a289~tplv-a9rns2rl98-image.image?rcl=20260108095540CF6A1B907D428BE9E12C&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1770429367&amp;x-signature=rVOngIk160o6%2Bt7f3cKIQ0pCJzA%3D" alt="背景" class="w-full h-full object-cover">
+    </div>
+
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-glass dark:bg-glass-dark border-b border-gray-200 dark:border-dark-500 shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-500 dark:border-secondary-500 shadow-glow dark:shadow-glow-dark">
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/7be23aca534a4df7b18bd98a68b8a7b3~tplv-a9rns2rl98-image.image?rcl=20260108095540CF6A1B907D428BE9E12C&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1770429367&amp;x-signature=c6HNFdZsqrFib9LMG8025C5tVAQ%3D" alt="王子轩" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-primary-600 dark:text-secondary-400">王子轩</h1>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">嵌入式开发工程师</p>
+                    </div>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#home" class="nav-link active">首页</a>
+                    <a href="#about" class="nav-link">关于我</a>
+                    <a href="#skills" class="nav-link">技能</a>
+                    <a href="#projects" class="nav-link">项目</a>
+                    <a href="#blog" class="nav-link">博客</a>
+                    <a href="#contact" class="nav-link">联系我</a>
+                </nav>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 dark:text-gray-300 focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+                
+                <!-- 深色模式切换 -->
+                <button id="theme-toggle" class="ml-4 p-2 rounded-full hover:bg-gray-200 dark:hover:bg-dark-500 transition-colors">
+                    <i class="fa fa-moon-o dark:hidden text-gray-700"></i>
+                    <i class="fa fa-sun-o hidden dark:block text-yellow-300"></i>
+                </button>
+            </div>
+            
+            <!-- 移动端导航菜单 -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <a href="#home" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary-500 dark:hover:text-secondary-500">首页</a>
+                <a href="#about" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary-500 dark:hover:text-secondary-500">关于我</a>
+                <a href="#skills" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary-500 dark:hover:text-secondary-500">技能</a>
+                <a href="#projects" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary-500 dark:hover:text-secondary-500">项目</a>
+                <a href="#blog" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary-500 dark:hover:text-secondary-500">博客</a>
+                <a href="#contact" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary-500 dark:hover:text-secondary-500">联系我</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 relative z-10">
+        <!-- 首页/英雄区 -->
+        <section id="home" class="min-h-[80vh] flex flex-col justify-center py-16">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="order-2 md:order-1">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-primary-600 dark:text-secondary-400 text-shadow">
+                        嵌入式开发<br>
+                        <span class="text-gray-800 dark:text-gray-200">创造智能硬件的未来</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-lg">
+                        我是王子轩，一名专注于嵌入式系统开发的工程师，致力于将软件与硬件完美结合，打造高效、可靠的智能设备。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center">
+                            <i class="fa fa-code mr-2"></i> 查看我的项目
+                        </a>
+                        <a href="#contact" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 dark:bg-dark-500 dark:hover:bg-dark-400 text-gray-800 dark:text-gray-200 rounded-lg transition-all duration-300 flex items-center">
+                            <i class="fa fa-envelope mr-2"></i> 联系我
+                        </a>
+                    </div>
+                    
+                    <!-- 社交媒体链接 -->
+                    <div class="mt-12 flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-dark-500 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-primary-500 hover:text-white dark:hover:bg-secondary-500 transition-all duration-300">
+                            <i class="fa fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-dark-500 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-primary-500 hover:text-white dark:hover:bg-secondary-500 transition-all duration-300">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-dark-500 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-primary-500 hover:text-white dark:hover:bg-secondary-500 transition-all duration-300">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-dark-500 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-primary-500 hover:text-white dark:hover:bg-secondary-500 transition-all duration-300">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="order-1 md:order-2 flex justify-center">
+                    <div class="relative w-64 h-64 md:w-80 md:h-80">
+                        <div class="absolute inset-0 rounded-full bg-primary-500 dark:bg-secondary-500 opacity-10 animate-pulse-slow"></div>
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1924790521458982924~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1783389350&amp;x-signature=Tc%2FBp7Dy0qepBZA%2F32QLey0LuGA%3D" alt="嵌入式系统" class="absolute inset-0 w-full h-full object-contain p-4">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于我 -->
+        <section id="about" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-2 text-primary-600 dark:text-secondary-400">关于我</h2>
+                <div class="w-24 h-1 bg-primary-500 dark:bg-secondary-500 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-800 dark:text-gray-200">嵌入式开发工程师</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">
+                        我是一名拥有1年经验的嵌入式开发工程师，专注于物联网设备和智能硬件的开发。我热爱将软件与硬件结合，创造出实用、高效的智能产品。
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">
+                        我的技术栈包括C/C++、ARM架构、RTOS、Linux驱动开发等。我擅长从需求分析到系统设计、代码实现、测试调试的全流程开发。
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 mb-8">
+                        在过去的项目中，我参与开发了智能家居控制系统、工业物联网网关、智能医疗设备等多种嵌入式产品，积累了丰富的实战经验。
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-200">姓名:</h4>
+                            <p class="text-gray-600 dark:text-gray-400">王子轩</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-200">所在地:</h4>
+                            <p class="text-gray-600 dark:text-gray-400">前黄省</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-200">邮箱:</h4>
+                            <p class="text-gray-600 dark:text-gray-400">wangzixuan@example.com</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-200">电话:</h4>
+                            <p class="text-gray-600 dark:text-gray-400">+86 不告诉你</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <a href="#" class="px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 inline-flex items-center">
+                            <i class="fa fa-download mr-2"></i> 下载简历
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-full h-full bg-primary-500 dark:bg-secondary-500 rounded-lg"></div>
+                    <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2343910575721283593~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1783389350&amp;x-signature=xies7j7RamKb7ImYfngUZi7GcSo%3D" alt="嵌入式开发工作照" class="relative z-10 rounded-lg shadow-xl w-full h-auto">
+                </div>
+            </div>
+        </section>
+
+        <!-- 技能 -->
+        <section id="skills" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-2 text-primary-600 dark:text-secondary-400">我的技能</h2>
+                <div class="w-24 h-1 bg-primary-500 dark:bg-secondary-500 mx-auto"></div>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    作为一名嵌入式开发工程师，我掌握了从硬件设计到软件开发的全栈技能，能够独立完成智能硬件产品的开发。
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- 技术技能 -->
+                <div class="bg-white dark:bg-dark-600 rounded-xl shadow-lg p-6 md:p-8">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800 dark:text-gray-200 flex items-center">
+                        <i class="fa fa-code mr-3 text-primary-500 dark:text-secondary-500"></i>
+                        技术技能
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">C/C++</span>
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">ARM架构</span>
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">RTOS (FreeRTOS/RT-Thread)</span>
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">嵌入式Linux</span>
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Python</span>
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Rust</span>
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">60%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 开发工具 -->
+                <div class="bg-white dark:bg-dark-600 rounded-xl shadow-lg p-6 md:p-8">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800 dark:text-gray-200 flex items-center">
+                        <i class="fa fa-wrench mr-3 text-primary-500 dark:text-secondary-500"></i>
+                        开发工具
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Keil MDK / IAR</span>
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">STM32CubeIDE</span>
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Altium Designer / KiCad</span>
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">GCC / GDB</span>
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Git / GitHub</span>
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Docker</span>
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-300">70%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 技术栈可视化 -->
+            <div class="mt-16">
+                <div class="bg-white dark:bg-dark-600 rounded-xl shadow-lg p-6 md:p-8">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800 dark:text-gray-200 flex items-center">
+                        <i class="fa fa-pie-chart mr-3 text-primary-500 dark:text-secondary-500"></i>
+                        技术栈分布
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <canvas id="skillsChart" width="400" height="400"></canvas>
+                        </div>
+                        
+                        <div class="flex flex-col justify-center">
+                            <h4 class="text-lg font-medium mb-4 text-gray-800 dark:text-gray-200">专业领域</h4>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="w-4 h-4 rounded-full bg-blue-500 mt-1 mr-3"></div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-800 dark:text-gray-200">微控制器开发</h5>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">STM32、AVR、ESP32等平台的固件开发</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-4 h-4 rounded-full bg-green-500 mt-1 mr-3"></div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-800 dark:text-gray-200">物联网系统</h5>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">MQTT、CoAP、LoRaWAN等协议应用</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-4 h-4 rounded-full bg-yellow-500 mt-1 mr-3"></div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-800 dark:text-gray-200">实时操作系统</h5>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">FreeRTOS、RT-Thread等系统的应用与定制</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-4 h-4 rounded-full bg-red-500 mt-1 mr-3"></div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-800 dark:text-gray-200">嵌入式Linux</h5>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">驱动开发、系统裁剪与优化</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-4 h-4 rounded-full bg-purple-500 mt-1 mr-3"></div>
+                                    <div>
+                                        <h5 class="font-medium text-gray-800 dark:text-gray-200">硬件设计</h5>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">电路设计、PCB layout、信号完整性分析</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目 -->
+        <section id="projects" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-2 text-primary-600 dark:text-secondary-400">我的项目</h2>
+                <div class="w-24 h-1 bg-primary-500 dark:bg-secondary-500 mx-auto"></div>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    以下是我参与开发的一些嵌入式项目，展示了我在不同领域的专业能力和技术应用。
+                </p>
+            </div>
+            
+            <!-- 项目筛选 -->
+            <div class="flex flex-wrap justify-center mb-8 gap-2">
+                <button class="project-filter-btn active px-4 py-2 rounded-full bg-primary-500 text-white" data-filter="all">全部</button>
+                <button class="project-filter-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-dark-500 text-gray-700 dark:text-gray-300" data-filter="iot">物联网</button>
+                <button class="project-filter-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-dark-500 text-gray-700 dark:text-gray-300" data-filter="industrial">工业控制</button>
+                <button class="project-filter-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-dark-500 text-gray-700 dark:text-gray-300" data-filter="medical">医疗设备</button>
+                <button class="project-filter-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-dark-500 text-gray-700 dark:text-gray-300" data-filter="consumer">消费电子</button>
+            </div>
+            
+            <!-- 项目列表 -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 项目1 -->
+                <div class="project-card bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden card-hover dark:card-hover-dark" data-category="iot">
+                    <div class="relative">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/901127457795473458~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1783389350&amp;x-signature=o4XhUeT%2Fi0p5hnMp1apqXFHjCzo%3D" alt="智能家居控制系统" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="tag">物联网</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800 dark:text-gray-200">智能家居控制系统</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            基于ESP32和FreeRTOS开发的智能家居控制系统，支持灯光、窗帘、空调等设备的远程控制和自动化场景。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">ESP32</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">FreeRTOS</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">MQTT</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">WebAssembly</span>
+                        </div>
+                        <a href="#" class="text-primary-500 dark:text-secondary-500 hover:underline flex items-center">
+                            查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 项目2 -->
+                <div class="project-card bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden card-hover dark:card-hover-dark" data-category="industrial">
+                    <div class="relative">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/6a487919c1c3d39101fbf4a9e3b1b257~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1783389350&amp;x-signature=SHR5FaneCiqM1l4SbSbxADQxEA8%3D" alt="工业物联网网关" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="tag">工业控制</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800 dark:text-gray-200">工业物联网网关</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            基于ARM Cortex-A8和Linux开发的工业物联网网关，支持多种工业协议转换（Modbus、OPC UA、EtherCAT）。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">ARM Cortex-A8</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">Linux</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">Docker</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">Modbus</span>
+                        </div>
+                        <a href="#" class="text-primary-500 dark:text-secondary-500 hover:underline flex items-center">
+                            查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 项目3 -->
+                <div class="project-card bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden card-hover dark:card-hover-dark" data-category="medical">
+                    <div class="relative">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/image/78fe43e2b7253dd6bd537a2107cd9c37~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1783389350&amp;x-signature=4PudUBk1takw59YBmhe%2BvRxaA10%3D" alt="智能医疗监测设备" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="tag">医疗设备</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800 dark:text-gray-200">智能医疗监测设备</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            基于STM32和Zephyr RTOS开发的便携式医疗监测设备，可实时监测心率、血压、血氧等生理参数。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">STM32</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">Zephyr</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">BLE</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">医疗算法</span>
+                        </div>
+                        <a href="#" class="text-primary-500 dark:text-secondary-500 hover:underline flex items-center">
+                            查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 项目4 -->
+                <div class="project-card bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden card-hover dark:card-hover-dark" data-category="consumer">
+                    <div class="relative">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/1379cf2210a1624053ea7be8c3811ce1~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1783389350&amp;x-signature=i9zHZDSMeRrDkTsU8EjZoftcHKI%3D" alt="智能音箱" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="tag">消费电子</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800 dark:text-gray-200">智能音箱</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            基于嵌入式Linux和Qt开发的智能音箱，支持语音识别、在线音乐播放、智能家居控制等功能。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">嵌入式Linux</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">Qt</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">语音识别</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">AI</span>
+                        </div>
+                        <a href="#" class="text-primary-500 dark:text-secondary-500 hover:underline flex items-center">
+                            查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 项目5 -->
+                <div class="project-card bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden card-hover dark:card-hover-dark" data-category="iot">
+                    <div class="relative">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2014001252851515407~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1783389350&amp;x-signature=ankZADhSlxcFKSlOrcXahQ74hfU%3D" alt="环境监测节点" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="tag">物联网</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800 dark:text-gray-200">环境监测节点</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            基于RISC-V和LoRa开发的低功耗环境监测节点，可实时监测温度、湿度、PM2.5、CO2等环境参数。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">RISC-V</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">LoRa</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">低功耗</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">传感器</span>
+                        </div>
+                        <a href="#" class="text-primary-500 dark:text-secondary-500 hover:underline flex items-center">
+                            查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 项目6 -->
+                <div class="project-card bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden card-hover dark:card-hover-dark" data-category="industrial">
+                    <div class="relative">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_9e4a3daabfb47a03706ecba598dd7d32_sx_58836_www698-698~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&amp;x-expires=1783389350&amp;x-signature=3atc3kkcjpLxbvrIrh519mpjvRc%3D" alt="电机控制系统" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="tag">工业控制</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800 dark:text-gray-200">高精度电机控制系统</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            基于STM32和FOC算法开发的高精度电机控制系统，支持位置、速度、力矩三种控制模式，适用于工业机器人。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">STM32</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">FOC算法</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">电机控制</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">实时控制</span>
+                        </div>
+                        <a href="#" class="text-primary-500 dark:text-secondary-500 hover:underline flex items-center">
+                            查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 博客 -->
+        <section id="blog" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-2 text-primary-600 dark:text-secondary-400">技术博客</h2>
+                <div class="w-24 h-1 bg-primary-500 dark:bg-secondary-500 mx-auto"></div>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    分享我在嵌入式开发过程中的经验、技巧和见解，希望能帮助到更多的开发者。
+                </p>
+            </div>
+            
+            <!-- 博客搜索 -->
+            <div class="max-w-md mx-auto mb-12">
+                <div class="relative">
+                    <input type="text" id="blog-search" placeholder="搜索博客文章..." class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-dark-400 bg-white dark:bg-dark-600 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-secondary-500">
+                    <button class="absolute right-3 top-3 text-gray-500 dark:text-gray-400 hover:text-primary-500 dark:hover:text-secondary-500">
+                        <i class="fa fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 博客分类 -->
+            <div class="flex flex-wrap justify-center mb-8 gap-2">
+                <button class="blog-category-btn active px-4 py-2 rounded-full bg-primary-500 text-white" data-category="all">全部</button>
+                <button class="blog-category-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-dark-500 text-gray-700 dark:text-gray-300" data-category="tutorial">教程</button>
+                <button class="blog-category-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-dark-500 text-gray-700 dark:text-gray-300" data-category="experience">经验分享</button>
+                <button class="blog-category-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-dark-500 text-gray-700 dark:text-gray-300" data-category="news">行业动态</button>
+                <button class="blog-category-btn px-4 py-2 rounded-full bg-gray-200 dark:bg-dark-500 text-gray-700 dark:text-gray-300" data-category="project">项目实战</button>
+            </div>
+            
+            <!-- 博客文章列表 -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 文章1 -->
+                <div class="blog-card bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden card-hover dark:card-hover-dark" data-category="tutorial">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="tag">教程</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">2024-01-15</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-gray-200">STM32CubeIDE入门教程：从安装到第一个项目</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">
+                            本教程详细介绍了STM32CubeIDE的安装配置过程，以及如何创建第一个STM32项目，包括GPIO配置、中断设置、定时器使用等基础内容。适合嵌入式开发初学者。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">STM32</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">教程</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">入门</span>
+                        </div>
+                        <a href="#" class="text-primary-500 dark:text-secondary-500 hover:underline flex items-center">
+                            阅读全文 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 文章2 -->
+                <div class="blog-card bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden card-hover dark:card-hover-dark" data-category="experience">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="tag">经验分享</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">2024-01-10</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-gray-200">嵌入式系统低功耗设计的十个技巧</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">
+                            低功耗是嵌入式系统设计中的重要考虑因素，本文分享了十个实用的低功耗设计技巧，包括CPU休眠模式选择、时钟管理、外设控制、电源管理等方面的经验。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">低功耗</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">经验分享</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">设计技巧</span>
+                        </div>
+                        <a href="#" class="text-primary-500 dark:text-secondary-500 hover:underline flex items-center">
+                            阅读全文 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 文章3 -->
+                <div class="blog-card bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden card-hover dark:card-hover-dark" data-category="news">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="tag">行业动态</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">2024-01-05</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-gray-200">RISC-V架构在嵌入式领域的应用与发展趋势</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">
+                            RISC-V作为一种开源指令集架构，正在嵌入式领域获得越来越广泛的应用。本文分析了RISC-V的优势、现状以及未来发展趋势，探讨了其在物联网、工业控制等领域的应用前景。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">RISC-V</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">行业动态</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">趋势分析</span>
+                        </div>
+                        <a href="#" class="text-primary-500 dark:text-secondary-500 hover:underline flex items-center">
+                            阅读全文 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 文章4 -->
+                <div class="blog-card bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden card-hover dark:card-hover-dark" data-category="project">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="tag">项目实战</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">2023-12-28</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-gray-200">基于ESP32的智能家居系统实战</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">
+                            本文详细介绍了一个基于ESP32的智能家居系统的设计与实现过程，包括硬件选型、电路设计、固件开发、手机APP开发等方面。通过这个项目，你可以学习到物联网系统开发的完整流程。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">ESP32</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">智能家居</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">项目实战</span>
+                        </div>
+                        <a href="#" class="text-primary-500 dark:text-secondary-500 hover:underline flex items-center">
+                            阅读全文 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 文章5 -->
+                <div class="blog-card bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden card-hover dark:card-hover-dark" data-category="tutorial">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="tag">教程</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">2023-12-20</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-gray-200">FreeRTOS任务调度与同步机制详解</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">
+                            FreeRTOS是嵌入式领域最流行的实时操作系统之一，本文详细讲解了FreeRTOS的任务调度原理、任务状态转换、以及信号量、互斥量、队列等同步机制的使用方法和注意事项。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">FreeRTOS</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">RTOS</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">教程</span>
+                        </div>
+                        <a href="#" class="text-primary-500 dark:text-secondary-500 hover:underline flex items-center">
+                            阅读全文 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 文章6 -->
+                <div class="blog-card bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden card-hover dark:card-hover-dark" data-category="experience">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="tag">经验分享</span>
+                            <span class="text-sm text-gray-500 dark:text-gray-400">2023-12-15</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800 dark:text-gray-200">嵌入式系统调试技巧与工具分享</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">
+                            调试是嵌入式开发过程中的重要环节，本文分享了一些实用的调试技巧和工具，包括JTAG/SWD调试、串口调试、日志系统设计、内存泄漏检测等内容，帮助开发者更高效地解决问题。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">调试</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">经验分享</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-dark-500 text-xs rounded text-gray-600 dark:text-gray-400">工具</span>
+                        </div>
+                        <a href="#" class="text-primary-500 dark:text-secondary-500 hover:underline flex items-center">
+                            阅读全文 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 加载更多按钮 -->
+            <div class="text-center mt-12">
+                <button id="load-more-blog" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 dark:bg-dark-500 dark:hover:bg-dark-400 text-gray-800 dark:text-gray-200 rounded-lg transition-all duration-300">
+                    加载更多 <i class="fa fa-refresh ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 代码示例 -->
+        <section id="code-examples" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-2 text-primary-600 dark:text-secondary-400">代码示例</h2>
+                <div class="w-24 h-1 bg-primary-500 dark:bg-secondary-500 mx-auto"></div>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    这里展示了一些我在项目中使用的代码片段，涵盖了嵌入式开发中的常见场景和技术点。
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 代码示例1 -->
+                <div class="bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden">
+                    <div class="code-block-header">
+                        <span class="code-block-language">C</span>
+                        <button class="code-copy-btn" onclick="copyCode('code1')">
+                            <i class="fa fa-copy"></i> 复制代码
+                        </button>
+                    </div>
+                    <pre class="code-block" id="code1"><code>#include "stm32f4xx.h"
+
+/**
+ * @brief 初始化GPIO引脚
+ * @param None
+ * @retval None
+ */
+void GPIO_Init(void)
+{
+    // 使能GPIO时钟
+    RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOA, ENABLE);
+    
+    GPIO_InitTypeDef GPIO_InitStruct;
+    
+    // 配置PA5为推挽输出（LED引脚）
+    GPIO_InitStruct.GPIO_Pin = GPIO_Pin_5;
+    GPIO_InitStruct.GPIO_Mode = GPIO_Mode_OUT;
+    GPIO_InitStruct.GPIO_OType = GPIO_OType_PP;
+    GPIO_InitStruct.GPIO_Speed = GPIO_Speed_100MHz;
+    GPIO_InitStruct.GPIO_PuPd = GPIO_PuPd_NOPULL;
+    GPIO_Init(GPIOA, &amp;GPIO_InitStruct);
+    
+    // 配置PA0为下降沿触发外部中断（按键引脚）
+    GPIO_InitStruct.GPIO_Pin = GPIO_Pin_0;
+    GPIO_InitStruct.GPIO_Mode = GPIO_Mode_IN;
+    GPIO_InitStruct.GPIO_OType = GPIO_OType_PP;
+    GPIO_InitStruct.GPIO_Speed = GPIO_Speed_100MHz;
+    GPIO_InitStruct.GPIO_PuPd = GPIO_PuPd_UP;
+    GPIO_Init(GPIOA, &amp;GPIO_InitStruct);
+}
+
+/**
+ * @brief 初始化外部中断
+ * @param None
+ * @retval None
+ */
+void EXTI_Init(void)
+{
+    // 使能SYSCFG时钟
+    RCC_APB2PeriphClockCmd(RCC_APB2Periph_SYSCFG, ENABLE);
+    
+    // 连接EXTI0到PA0引脚
+    SYSCFG_EXTILineConfig(EXTI_PortSourceGPIOA, EXTI_PinSource0);
+    
+    EXTI_InitTypeDef EXTI_InitStruct;
+    
+    // 配置EXTI0线
+    EXTI_InitStruct.EXTI_Line = EXTI_Line0;
+    EXTI_InitStruct.EXTI_Mode = EXTI_Mode_Interrupt;
+    EXTI_InitStruct.EXTI_Trigger = EXTI_Trigger_Falling;
+    EXTI_InitStruct.EXTI_LineCmd = ENABLE;
+    EXTI_Init(&amp;EXTI_InitStruct);
+    
+    // 配置NVIC
+    NVIC_InitTypeDef NVIC_InitStruct;
+    
+    NVIC_InitStruct.NVIC_IRQChannel = EXTI0_IRQn;
+    NVIC_InitStruct.NVIC_IRQChannelPreemptionPriority = 0x00;
+    NVIC_InitStruct.NVIC_IRQChannelSubPriority = 0x00;
+    NVIC_InitStruct.NVIC_IRQChannelCmd = ENABLE;
+    NVIC_Init(&amp;NVIC_InitStruct);
+}
+
+/**
+ * @brief EXTI0中断处理函数
+ * @param None
+ * @retval None
+ */
+void EXTI0_IRQHandler(void)
+{
+    // 检查是否是EXTI0线触发的中断
+    if(EXTI_GetITStatus(EXTI_Line0) != RESET)
+    {
+        // 切换LED状态
+        GPIO_ToggleBits(GPIOA, GPIO_Pin_5);
+        
+        // 清除中断标志位
+        EXTI_ClearITPendingBit(EXTI_Line0);
+    }
+}</code></pre>
+                </div>
+                
+                <!-- 代码示例2 -->
+                <div class="bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden">
+                    <div class="code-block-header">
+                        <span class="code-block-language">C</span>
+                        <button class="code-copy-btn" onclick="copyCode('code2')">
+                            <i class="fa fa-copy"></i> 复制代码
+                        </button>
+                    </div>
+                    <pre class="code-block" id="code2"><code>#include "FreeRTOS.h"
+#include "task.h"
+#include "queue.h"
+#include "semphr.h"
+
+// 任务优先级
+#define TASK1_PRIORITY    (tskIDLE_PRIORITY + 1)
+#define TASK2_PRIORITY    (tskIDLE_PRIORITY + 2)
+
+// 任务堆栈大小
+#define TASK1_STACK_SIZE  (configMINIMAL_STACK_SIZE)
+#define TASK2_STACK_SIZE  (configMINIMAL_STACK_SIZE)
+
+// 创建队列句柄
+QueueHandle_t xQueue;
+
+// 创建信号量句柄
+SemaphoreHandle_t xSemaphore;
+
+/**
+ * @brief 任务1：发送数据到队列
+ * @param pvParameters 任务参数
+ * @retval None
+ */
+void vTask1(void *pvParameters)
+{
+    uint32_t ulValueToSend = 0;
+    
+    for(;;)
+    {
+        // 尝试获取信号量
+        if(xSemaphoreTake(xSemaphore, portMAX_DELAY) == pdTRUE)
+        {
+            // 发送数据到队列
+            if(xQueueSend(xQueue, &amp;ulValueToSend, 0) == pdPASS)
+            {
+                // 发送成功，递增要发送的值
+                ulValueToSend++;
+                
+                // 打印信息
+                printf("Task1: Sent value %lu to queue\r\n", ulValueToSend);
+            }
+            
+            // 释放信号量
+            xSemaphoreGive(xSemaphore);
+        }
+        
+        // 任务延时
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+}
+
+/**
+ * @brief 任务2：从队列接收数据
+ * @param pvParameters 任务参数
+ * @retval None
+ */
+void vTask2(void *pvParameters)
+{
+    uint32_t ulReceivedValue;
+    
+    for(;;)
+    {
+        // 尝试获取信号量
+        if(xSemaphoreTake(xSemaphore, portMAX_DELAY) == pdTRUE)
+        {
+            // 从队列接收数据
+            if(xQueueReceive(xQueue, &amp;ulReceivedValue, portMAX_DELAY) == pdPASS)
+            {
+                // 接收成功，处理数据
+                printf("Task2: Received value %lu from queue\r\n", ulReceivedValue);
+            }
+            
+            // 释放信号量
+            xSemaphoreGive(xSemaphore);
+        }
+        
+        // 任务延时
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
+}
+
+/**
+ * @brief 主函数
+ * @param None
+ * @retval int
+ */
+int main(void)
+{
+    // 初始化硬件
+    SystemInit();
+    
+    // 创建队列，可存储10个uint32_t类型的数据
+    xQueue = xQueueCreate(10, sizeof(uint32_t));
+    
+    // 创建二值信号量
+    xSemaphore = xSemaphoreCreateBinary();
+    
+    // 创建任务
+    xTaskCreate(vTask1, "Task1", TASK1_STACK_SIZE, NULL, TASK1_PRIORITY, NULL);
+    xTaskCreate(vTask2, "Task2", TASK2_STACK_SIZE, NULL, TASK2_PRIORITY, NULL);
+    
+    // 释放信号量，允许任务访问共享资源
+    xSemaphoreGive(xSemaphore);
+    
+    // 启动调度器
+    vTaskStartScheduler();
+    
+    // 如果程序运行到这里，说明调度器启动失败
+    for(;;);
+}</code></pre>
+                </div>
+                
+                <!-- 代码示例3 -->
+                <div class="bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden">
+                    <div class="code-block-header">
+                        <span class="code-block-language">Python</span>
+                        <button class="code-copy-btn" onclick="copyCode('code3')">
+                            <i class="fa fa-copy"></i> 复制代码
+                        </button>
+                    </div>
+                    <pre class="code-block" id="code3"><code>import serial
+import time
+import matplotlib.pyplot as plt
+from threading import Thread
+
+class SensorReader:
+    def __init__(self, port='COM3', baudrate=115200):
+        self.ser = serial.Serial(port, baudrate, timeout=1)
+        self.data = []
+        self.running = False
+        self.lock = threading.Lock()
+    
+    def start_reading(self):
+        """开始读取传感器数据"""
+        self.running = True
+        self.thread = Thread(target=self._read_loop)
+        self.thread.daemon = True
+        self.thread.start()
+    
+    def stop_reading(self):
+        """停止读取传感器数据"""
+        self.running = False
+        if hasattr(self, 'thread'):
+            self.thread.join()
+    
+    def _read_loop(self):
+        """读取循环，在单独的线程中运行"""
+        while self.running:
+            try:
+                line = self.ser.readline().decode('utf-8').strip()
+                if line:
+                    # 假设数据格式为 "timestamp,value"
+                    parts = line.split(',')
+                    if len(parts) == 2:
+                        timestamp = float(parts[0])
+                        value = float(parts[1])
+                        
+                        with self.lock:
+                            self.data.append((timestamp, value))
+                            
+                        # 保持数据量在合理范围内
+                        if len(self.data) &gt; 1000:
+                            with self.lock:
+                                self.data = self.data[-1000:]
+            except Exception as e:
+                print(f"读取错误: {e}")
+    
+    def get_data(self):
+        """获取当前数据的副本"""
+        with self.lock:
+            return self.data.copy()
+    
+    def plot_data(self):
+        """绘制数据图表"""
+        data = self.get_data()
+        if not data:
+            print("没有数据可绘制")
+            return
+        
+        timestamps, values = zip(*data)
+        
+        plt.figure(figsize=(10, 6))
+        plt.plot(timestamps, values, '-b', label='传感器数据')
+        plt.xlabel('时间戳')
+        plt.ylabel('数值')
+        plt.title('传感器实时数据')
+        plt.grid(True)
+        plt.legend()
+        plt.show()
+    
+    def save_data(self, filename='sensor_data.csv'):
+        """保存数据到CSV文件"""
+        data = self.get_data()
+        if not data:
+            print("没有数据可保存")
+            return
+        
+        with open(filename, 'w') as f:
+            f.write('timestamp,value\n')
+            for timestamp, value in data:
+                f.write(f'{timestamp},{value}\n')
+        
+        print(f"数据已保存到 {filename}")
+
+# 使用示例
+if __name__ == "__main__":
+    reader = SensorReader(port='/dev/ttyUSB0', baudrate=115200)
+    
+    try:
+        print("开始读取传感器数据...")
+        reader.start_reading()
+        
+        # 读取10秒数据
+        time.sleep(10)
+        
+        # 绘制数据
+        reader.plot_data()
+        
+        # 保存数据
+        reader.save_data('sensor_data.csv')
+        
+    except KeyboardInterrupt:
+        print("程序被用户中断")
+    finally:
+        reader.stop_reading()
+        reader.ser.close()
+        print("程序已退出")</code></pre>
+                </div>
+                
+                <!-- 代码示例4 -->
+                <div class="bg-white dark:bg-dark-600 rounded-xl shadow-lg overflow-hidden">
+                    <div class="code-block-header">
+                        <span class="code-block-language">C++</span>
+                        <button class="code-copy-btn" onclick="copyCode('code4')">
+                            <i class="fa fa-copy"></i> 复制代码
+                        </button>
+                    </div>
+                    <pre class="code-block" id="code4"><code>#include <iostream>
+#include <vector>
+#include <memory>
+#include <thread>
+#include <mutex>
+#include <condition_variable>
+
+/**
+ * @brief 传感器抽象基类
+ */
+class Sensor {
+public:
+    virtual ~Sensor() = default;
+    
+    /**
+     * @brief 初始化传感器
+     * @return 初始化是否成功
+     */
+    virtual bool initialize() = 0;
+    
+    /**
+     * @brief 读取传感器数据
+     * @return 传感器读数
+     */
+    virtual float read() = 0;
+    
+    /**
+     * @brief 获取传感器名称
+     * @return 传感器名称
+     */
+    virtual std::string getName() const = 0;
+};
+
+/**
+ * @brief 温度传感器类
+ */
+class TemperatureSensor : public Sensor {
+public:
+    TemperatureSensor(const std::string&amp; name, float minValue, float maxValue)
+        : name_(name), minValue_(minValue), maxValue_(maxValue), initialized_(false) {}
+    
+    bool initialize() override {
+        // 模拟传感器初始化
+        std::cout &lt;&lt; "初始化温度传感器: " &lt;&lt; name_ &lt;&lt; std::endl;
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        initialized_ = true;
+        return true;
+    }
+    
+    float read() override {
+        if (!initialized_) {
+            std::cerr &lt;&lt; "错误: 传感器未初始化" &lt;&lt; std::endl;
+            return 0.0f;
+        }
+        
+        // 模拟读取温度数据
+        // 实际应用中，这里会从硬件读取真实数据
+        float value = minValue_ + (maxValue_ - minValue_) * (rand() / (float)RAND_MAX);
+        return value;
+    }
+    
+    std::string getName() const override {
+        return name_;
+    }
+    
+private:
+    std::string name_;         // 传感器名称
+    float minValue_;           // 最小测量值
+    float maxValue_;           // 最大测量值
+    bool initialized_;         // 是否已初始化
+};
+
+/**
+ * @brief 湿度传感器类
+ */
+class HumiditySensor : public Sensor {
+public:
+    HumiditySensor(const std::string&amp; name, float minValue, float maxValue)
+        : name_(name), minValue_(minValue), maxValue_(maxValue), initialized_(false) {}
+    
+    bool initialize() override {
+        // 模拟传感器初始化
+        std::cout &lt;&lt; "初始化湿度传感器: " &lt;&lt; name_ &lt;&lt; std::endl;
+        std::this_thread::sleep_for(std::chrono::milliseconds(150));
+        initialized_ = true;
+        return true;
+    }
+    
+    float read() override {
+        if (!initialized_) {
+            std::cerr &lt;&lt; "错误: 传感器未初始化" &lt;&lt; std::endl;
+            return 0.0f;
+        }
+        
+        // 模拟读取湿度数据
+        float value = minValue_ + (maxValue_ - minValue_) * (rand() / (float)RAND_MAX);
+        return value;
+    }
+    
+    std::string getName() const override {
+        return name_;
+    }
+    
+private:
+    std::string name_;         // 传感器名称
+    float minValue_;           // 最小测量值
+    float maxValue_;           // 最大测量值
+    bool initialized_;         // 是否已初始化
+};
+
+/**
+ * @brief 传感器管理器类
+ */
+class SensorManager {
+public:
+    SensorManager() : running_(false) {}
+    
+    ~SensorManager() {
+        stop();
+    }
+    
+    /**
+     * @brief 添加传感器
+     * @param sensor 传感器指针
+     */
+    void addSensor(std::shared_ptr<sensor> sensor) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        sensors_.push_back(sensor);
+    }
+    
+    /**
+     * @brief 初始化所有传感器
+     * @return 初始化是否全部成功
+     */
+    bool initializeAll() {
+        std::lock_guard<std::mutex> lock(mutex_);
+        bool allSuccess = true;
+        
+        for (auto&amp; sensor : sensors_) {
+            if (!sensor-&gt;initialize()) {
+                std::cerr &lt;&lt; "初始化传感器失败: " &lt;&lt; sensor-&gt;getName() &lt;&lt; std::endl;
+                allSuccess = false;
+            }
+        }
+        
+        return allSuccess;
+    }
+    
+    /**
+     * @brief 开始数据采集
+     * @param interval 采集间隔（毫秒）
+     */
+    void start(int interval = 1000) {
+        if (running_) {
+            std::cout &lt;&lt; "数据采集已经在运行" &lt;&lt; std::endl;
+            return;
+        }
+        
+        running_ = true;
+        interval_ = interval;
+        thread_ = std::thread(&amp;SensorManager::collectData, this);
+    }
+    
+    /**
+     * @brief 停止数据采集
+     */
+    void stop() {
+        if (!running_) {
+            return;
+        }
+        
+        running_ = false;
+        cv_.notify_one();
+        
+        if (thread_.joinable()) {
+            thread_.join();
+        }
+    }
+    
+    /**
+     * @brief 获取最新的传感器读数
+     * @param sensorName 传感器名称
+     * @return 传感器读数，如果未找到返回0.0f
+     */
+    float getLatestReading(const std::string&amp; sensorName) {
+        std::lock_guard<std::mutex> lock(dataMutex_);
+        
+        auto it = latestReadings_.find(sensorName);
+        if (it != latestReadings_.end()) {
+            return it-&gt;second;
+        }
+        
+        return 0.0f;
+    }
+    
+private:
+    /**
+     * @brief 数据采集线程函数
+     */
+    void collectData() {
+        std::unique_lock<std::mutex> lock(mutex_);
+        
+        while (running_) {
+            // 读取所有传感器数据
+            for (auto&amp; sensor : sensors_) {
+                float value = sensor-&gt;read();
+                
+                // 更新最新读数
+                {
+                    std::lock_guard<std::mutex> dataLock(dataMutex_);
+                    latestReadings_[sensor-&gt;getName()] = value;
+                }
+                
+                std::cout &lt;&lt; sensor-&gt;getName() &lt;&lt; ": " &lt;&lt; value &lt;&lt; std::endl;
+            }
+            
+            // 等待指定的时间间隔
+            cv_.wait_for(lock, std::chrono::milliseconds(interval_), [this] {
+                return !running_;
+            });
+        }
+    }
+    
+    std::vector<std::shared_ptr<sensor>&gt; sensors_;    // 传感器列表
+    std::mutex mutex_;                               // 保护传感器列表的互斥锁
+    
+    bool running_;                                   // 是否正在运行
+    int interval_;                                   // 采集间隔（毫秒）
+    std::thread thread_;                             // 数据采集线程
+    std::condition_variable cv_;                     // 条件变量，用于唤醒线程
+    
+    std::map<std::string, float=""> latestReadings_;    // 最新的传感器读数
+    std::mutex dataMutex_;                           // 保护读数数据的互斥锁
+};
+
+// 使用示例
+int main() {
+    // 创建传感器管理器
+    SensorManager manager;
+    
+    // 添加传感器
+    manager.addSensor(std::make_shared<temperaturesensor>("室内温度", 0.0f, 50.0f));
+    manager.addSensor(std::make_shared<humiditysensor>("室内湿度", 0.0f, 100.0f));
+    
+    // 初始化所有传感器
+    if (!manager.initializeAll()) {
+        std::cerr &lt;&lt; "传感器初始化失败" &lt;&lt; std::endl;
+        return 1;
+    }
+    
+    // 开始数据采集，每2秒采集一次
+    manager.start(2000);
+    
+    std::cout &lt;&lt; "数据采集已启动，按Enter键停止..." &lt;&lt; std::endl;
+    std::cin.get();
+    
+    // 停止数据采集
+    manager.stop();
+    
+    // 获取并显示最新读数
+    std::cout &lt;&lt; "\n最新读数:" &lt;&lt; std::endl;
+    std::cout &lt;&lt; "室内温度: " &lt;&lt; manager.getLatestReading("室内温度") &lt;&lt; " °C" &lt;&lt; std::endl;
+    std::cout &lt;&lt; "室内湿度: " &lt;&lt; manager.getLatestReading("室内湿度") &lt;&lt; " %" &lt;&lt; std::endl;
+    
+    return 0;
+}</humiditysensor></temperaturesensor></std::string,></std::shared_ptr<sensor></std::mutex></std::mutex></std::mutex></std::mutex></std::mutex></sensor></condition_variable></mutex></thread></memory></vector></iostream></code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系我 -->
+        <section id="contact" class="py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-2 text-primary-600 dark:text-secondary-400">联系我</h2>
+                <div class="w-24 h-1 bg-primary-500 dark:bg-secondary-500 mx-auto"></div>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    如果您对我的项目感兴趣，或者有任何问题和建议，欢迎随时联系我。
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- 联系信息 -->
+                <div class="bg-white dark:bg-dark-600 rounded-xl shadow-lg p-6 md:p-8">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800 dark:text-gray-200">联系方式</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center text-primary-600 dark:text-primary-400 mr-4">
+                                <i class="fa fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-800 dark:text-gray-200">邮箱</h4>
+                                <p class="text-gray-600 dark:text-gray-400">wangzixuan@example.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center text-primary-600 dark:text-primary-400 mr-4">
+                                <i class="fa fa-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-800 dark:text-gray-200">电话</h4>
+                                <p class="text-gray-600 dark:text-gray-400">+86说了不告诉你</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center text-primary-600 dark:text-primary-400 mr-4">
+                                <i class="fa fa-map-marker text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-800 dark:text-gray-200">地址</h4>
+                                <p class="text-gray-600 dark:text-gray-400">前黄省</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center text-primary-600 dark:text-primary-400 mr-4">
+                                <i class="fa fa-github text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-800 dark:text-gray-200">GitHub</h4>
+                                <p class="text-gray-600 dark:text-gray-400">github.com/wangzixuan</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 社交媒体链接 -->
+                    <div class="mt-8">
+                        <h4 class="font-medium text-gray-800 dark:text-gray-200 mb-4">关注我</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-dark-500 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-primary-500 hover:text-white dark:hover:bg-secondary-500 transition-all duration-300">
+                                <i class="fa fa-github"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-dark-500 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-primary-500 hover:text-white dark:hover:bg-secondary-500 transition-all duration-300">
+                                <i class="fa fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-dark-500 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-primary-500 hover:text-white dark:hover:bg-secondary-500 transition-all duration-300">
+                                <i class="fa fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-dark-500 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-primary-500 hover:text-white dark:hover:bg-secondary-500 transition-all duration-300">
+                                <i class="fa fa-weixin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 联系表单 -->
+                <div class="bg-white dark:bg-dark-600 rounded-xl shadow-lg p-6 md:p-8">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800 dark:text-gray-200">发送消息</h3>
+                    
+                    <form id="contact-form">
+                        <div class="mb-4">
+                            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">姓名</label>
+                            <input type="text" id="name" name="name" required="" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-dark-400 bg-white dark:bg-dark-600 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-secondary-500">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">邮箱</label>
+                            <input type="email" id="email" name="email" required="" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-dark-400 bg-white dark:bg-dark-600 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-secondary-500">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="subject" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">主题</label>
+                            <input type="text" id="subject" name="subject" required="" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-dark-400 bg-white dark:bg-dark-600 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-secondary-500">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">消息</label>
+                            <textarea id="message" name="message" rows="5" required="" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-dark-400 bg-white dark:bg-dark-600 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-secondary-500"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center">
+                            <i class="fa fa-paper-plane mr-2"></i> 发送消息
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 dark:bg-dark-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- 关于我 -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">关于我</h3>
+                    <p class="text-gray-400">
+                        我是王子轩，一名嵌入式开发工程师，专注于物联网设备和智能硬件的开发。
+                    </p>
+                </div>
+                
+                <!-- 快速链接 -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">关于我</a></li>
+                        <li><a href="#skills" class="text-gray-400 hover:text-white transition-colors">技能</a></li>
+                        <li><a href="#projects" class="text-gray-400 hover:text-white transition-colors">项目</a></li>
+                        <li><a href="#blog" class="text-gray-400 hover:text-white transition-colors">博客</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 联系方式 -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">联系方式</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-2 text-gray-400"></i>
+                            <a href="mailto:wangzixuan@example.com" class="text-gray-400 hover:text-white transition-colors">wangzixuan@example.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">+86 138 **** 5678</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-map-marker mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">北京市海淀区</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 社交媒体 -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">关注我</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-gray-400 hover:bg-primary-500 hover:text-white transition-all duration-300">
+                            <i class="fa fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-gray-400 hover:bg-primary-500 hover:text-white transition-all duration-300">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-gray-400 hover:bg-primary-500 hover:text-white transition-all duration-300">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center text-gray-400 hover:bg-primary-500 hover:text-white transition-all duration-300">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">© 2024 王子轩. 保留所有权利.</p>
+                <div class="mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm mx-2 transition-colors">隐私政策</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm mx-2 transition-colors">使用条款</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary-500 dark:bg-secondary-500 text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-primary-600 dark:hover:bg-secondary-600">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化技术栈图表
+            initSkillsChart();
+            
+            // 初始化移动端菜单
+            initMobileMenu();
+            
+            // 初始化深色模式切换
+            initThemeToggle();
+            
+            // 初始化平滑滚动
+            initSmoothScroll();
+            
+            // 初始化返回顶部按钮
+            initBackToTop();
+            
+            // 初始化项目筛选
+            initProjectFilter();
+            
+            // 初始化博客分类筛选
+            initBlogFilter();
+            
+            // 初始化联系表单提交
+            initContactForm();
+            
+            // 初始化技能进度条动画
+            initSkillProgress();
+            
+            // 初始化博客搜索
+            initBlogSearch();
+        });
+        
+        // 初始化技术栈图表
+        function initSkillsChart() {
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            
+            const skillsChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['微控制器开发', '物联网系统', '实时操作系统', '嵌入式Linux', '硬件设计'],
+                    datasets: [{
+                        data: [30, 25, 20, 15, 10],
+                        backgroundColor: [
+                            'rgba(59, 130, 246, 0.8)',
+                            'rgba(16, 185, 129, 0.8)',
+                            'rgba(245, 158, 11, 0.8)',
+                            'rgba(239, 68, 68, 0.8)',
+                            'rgba(139, 92, 246, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(59, 130, 246, 1)',
+                            'rgba(16, 185, 129, 1)',
+                            'rgba(245, 158, 11, 1)',
+                            'rgba(239, 68, 68, 1)',
+                            'rgba(139, 92, 246, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: document.documentElement.classList.contains('dark') ? '#e5e7eb' : '#4b5563',
+                                padding: 20,
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw + '%';
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+            
+            // 监听深色模式切换，更新图表颜色
+            document.getElementById('theme-toggle').addEventListener('click', function() {
+                const isDark = document.documentElement.classList.contains('dark');
+                skillsChart.options.plugins.legend.labels.color = isDark ? '#e5e7eb' : '#4b5563';
+                skillsChart.update();
+            });
+        }
+        
+        // 初始化移动端菜单
+        function initMobileMenu() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                
+                // 切换图标
+                const icon = mobileMenuButton.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                }
+            });
+            
+            // 点击菜单项后关闭菜单
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                    const icon = mobileMenuButton.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+        }
+        
+        // 初始化深色模式切换
+        function initThemeToggle() {
+            const themeToggle = document.getElementById('theme-toggle');
+            
+            // 检查本地存储中的主题偏好
+            if (localStorage.getItem('theme') === 'dark' || 
+                (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            
+            // 切换主题
+            themeToggle.addEventListener('click', function() {
+                document.documentElement.classList.toggle('dark');
+                
+                // 保存主题偏好到本地存储
+                if (document.documentElement.classList.contains('dark')) {
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        }
+        
+        // 初始化平滑滚动
+        function initSmoothScroll() {
+            const links = document.querySelectorAll('a[href^="#"]');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80, // 减去导航栏高度
+                            behavior: 'smooth'
+                        });
+                        
+                        // 更新活动链接
+                        document.querySelectorAll('.nav-link').forEach(navLink => {
+                            navLink.classList.remove('active');
+                        });
+                        document.querySelectorAll(`a[href="${targetId}"]`).forEach(navLink => {
+                            navLink.classList.add('active');
+                        });
+                    }
+                });
+            });
+            
+            // 监听滚动，更新活动链接
+            window.addEventListener('scroll', function() {
+                const scrollPosition = window.scrollY + 100; // 加上一些偏移量
+                
+                document.querySelectorAll('section').forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionBottom = sectionTop + section.offsetHeight;
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                        const targetId = section.getAttribute('id');
+                        
+                        document.querySelectorAll('.nav-link').forEach(navLink => {
+                            navLink.classList.remove('active');
+                        });
+                        document.querySelectorAll(`a[href="#${targetId}"]`).forEach(navLink => {
+                            navLink.classList.add('active');
+                        });
+                    }
+                });
+            });
+        }
+        
+        // 初始化返回顶部按钮
+        function initBackToTop() {
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'invisible');
+                    backToTopButton.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopButton.classList.remove('opacity-100', 'visible');
+                    backToTopButton.classList.add('opacity-0', 'invisible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+        
+        // 初始化项目筛选
+        function initProjectFilter() {
+            const filterButtons = document.querySelectorAll('.project-filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 更新按钮样式
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-primary-500', 'text-white');
+                        btn.classList.add('bg-gray-200', 'dark:bg-dark-500', 'text-gray-700', 'dark:text-gray-300');
+                    });
+                    
+                    this.classList.add('active', 'bg-primary-500', 'text-white');
+                    this.classList.remove('bg-gray-200', 'dark:bg-dark-500', 'text-gray-700', 'dark:text-gray-300');
+                    
+                    // 筛选项目
+                    const filter = this.getAttribute('data-filter');
+                    
+                    projectCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+        
+        // 初始化博客分类筛选
+        function initBlogFilter() {
+            const categoryButtons = document.querySelectorAll('.blog-category-btn');
+            const blogCards = document.querySelectorAll('.blog-card');
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 更新按钮样式
+                    categoryButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-primary-500', 'text-white');
+                        btn.classList.add('bg-gray-200', 'dark:bg-dark-500', 'text-gray-700', 'dark:text-gray-300');
+                    });
+                    
+                    this.classList.add('active', 'bg-primary-500', 'text-white');
+                    this.classList.remove('bg-gray-200', 'dark:bg-dark-500', 'text-gray-700', 'dark:text-gray-300');
+                    
+                    // 筛选博客
+                    const category = this.getAttribute('data-category');
+                    
+                    blogCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+        
+        // 初始化联系表单提交
+        function initContactForm() {
+            const contactForm = document.getElementById('contact-form');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 获取表单数据
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // 模拟表单提交
+                alert(`感谢您的留言，${name}！\n我们已收到您的消息，将尽快回复您。`);
+                
+                // 重置表单
+                contactForm.reset();
+            });
+        }
+        
+        // 初始化技能进度条动画
+        function initSkillProgress() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            // 检查元素是否在视口中
+            function isInViewport(element) {
+                const rect = element.getBoundingClientRect();
+                return (
+                    rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.8 &&
+                    rect.bottom >= 0
+                );
+            }
+            
+            // 显示进度条
+            function showProgress() {
+                skillBars.forEach(bar => {
+                    if (isInViewport(bar) && !bar.classList.contains('animated')) {
+                        bar.classList.add('animated');
+                        const width = bar.parentElement.previousElementSibling.querySelector('span:last-child').textContent;
+                        bar.style.width = width;
+                    }
+                });
+            }
+            
+            // 初始检查
+            showProgress();
+            
+            // 滚动时检查
+            window.addEventListener('scroll', showProgress);
+        }
+        
+        // 初始化博客搜索
+        function initBlogSearch() {
+            const searchInput = document.getElementById('blog-search');
+            const blogCards = document.querySelectorAll('.blog-card');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                blogCards.forEach(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const content = card.querySelector('p').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        // 复制代码功能
+        function copyCode(elementId) {
+            const codeElement = document.getElementById(elementId);
+            const code = codeElement.textContent;
+            
+            navigator.clipboard.writeText(code).then(function() {
+                // 显示复制成功提示
+                const button = codeElement.previousElementSibling.querySelector('.code-copy-btn');
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fa fa-check"></i> 已复制';
+                
+                setTimeout(function() {
+                    button.innerHTML = originalText;
+                }, 2000);
+            }).catch(function(err) {
+                console.error('复制失败:', err);
+            });
+        }
+    </script>
+
+</body></html>
